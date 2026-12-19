@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{DOCUMENT_TITLE}}</title>
+  <meta name="description" content="{{SUMMARY}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <link rel="icon" href="{{FAVICON_PNG_HREF}}" type="image/png" sizes="48x48">
+  <link rel="icon" href="{{FAVICON_32_HREF}}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{APPLE_ICON_HREF}}" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{CSS_HREF}}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="preview-bar">Private preview. Search engines are asked not to index this site.</p>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="{{HOME_HREF}}">
+        <img class="logo-mark" src="{{LOGO_LIGHT_HREF}}" width="52" height="52" alt="">
+        <span class="logo-text">
+          <span class="logo-word">Her Conviction</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <div class="wrap">
+        <ul>
+{{NAV}}
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+{{MAIN}}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="{{HOME_HREF}}">
+          <img class="logo-mark" src="{{LOGO_LIGHT_HREF}}" width="48" height="48" alt="">
+          <span class="logo-text">
+            <span class="logo-word">Her Conviction</span>
+            <span class="logo-tagline">Think independently. Live with conviction.</span>
+          </span>
+        </a>
+        <p>Equip women with reliable information, thoughtful perspectives, and a supportive community.</p>
+      </div>
+      <div>
+        <p class="footer-label">Pillars</p>
+        <ul class="footer-links">
+{{FOOTER_PILLARS}}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Contact</p>
+        <p><a href="mailto:contact@herconviction.com">contact@herconviction.com</a></p>
+        <p><a href="{{POLICY_HREF}}">Editorial Policy</a></p>
+        <p><a href="{{PRIVACY_HREF}}">Privacy Policy</a></p>
+        <p><a href="{{ABOUT_HREF}}">About</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="{{JS_HREF}}" defer></script>
+</body>
+</html>
