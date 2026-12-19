@@ -393,18 +393,16 @@ a:hover {
 }
 
 .statement {
-  padding: 2rem 0 2.8rem;
+  padding: 2rem 0 1.7rem;
 }
 
 .home-intro {
-  padding: 0.2rem 0 0.4rem;
+  padding: 0.15rem 0 0.35rem;
 }
 
 .home-intro .prose {
   max-width: 42rem;
   margin-inline: auto;
-  text-align: center;
-  color: var(--ivory-muted);
 }
 
 .statement-card {
@@ -599,7 +597,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
   gap: 2rem;
-  padding: 2.2rem 0;
+  padding: 1.55rem 0 2.2rem;
 }
 
 .featured-copy h2 {
@@ -947,7 +945,11 @@ a:hover {
   }
 
   .statement {
-    padding: 1.45rem 0 2rem;
+    padding: 1.45rem 0 1.35rem;
+  }
+
+  .featured {
+    padding-top: 1.3rem;
   }
 
   .statement-card {
