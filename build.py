@@ -517,13 +517,13 @@ def page_html(
         "SUMMARY": html.escape(summary),
         "DOCUMENT_TITLE": html.escape(document_title),
         "CANONICAL": html.escape(canonical, quote=True),
-        "FAVICON_HREF": html.escape(href_for("assets/favicon.svg"), quote=True),
-        "FAVICON_PNG_HREF": html.escape(href_for("assets/favicon-32.png"), quote=True),
+        "FAVICON_PNG_HREF": html.escape(href_for("assets/favicon.png"), quote=True),
+        "FAVICON_32_HREF": html.escape(href_for("assets/favicon-32.png"), quote=True),
         "APPLE_ICON_HREF": html.escape(href_for("assets/apple-touch-icon.png"), quote=True),
         "CSS_HREF": html.escape(href_for("assets/site.css"), quote=True),
         "JS_HREF": html.escape(href_for("assets/site.js"), quote=True),
-        "LOGO_HREF": html.escape(href_for("assets/logo-mark.svg"), quote=True),
-        "LOGO_LIGHT_HREF": html.escape(href_for("assets/logo-mark-on-dark.svg"), quote=True),
+        "LOGO_HREF": html.escape(href_for("assets/images/her-conviction-monogram.png"), quote=True),
+        "LOGO_LIGHT_HREF": html.escape(href_for("assets/images/her-conviction-monogram-ivory.png"), quote=True),
         "HOME_HREF": html.escape(href_for(""), quote=True),
         "ABOUT_HREF": html.escape(href_for("about/"), quote=True),
         "POLICY_HREF": html.escape(href_for("editorial-policy/"), quote=True),
@@ -610,11 +610,17 @@ def home_main(
         )
     intro = f'    <div class="wrap"><div class="prose">{body_html}</div></div>\n' if body_html else ""
     return (
-        '    <section class="masthead">\n'
+        '    <section class="masthead hero-showcase">\n'
         '      <div class="wrap">\n'
         '        <p class="kicker">Private preview</p>\n'
-        f"        <h1>{html.escape(home['title'])}</h1>\n"
-        '        <p class="tagline">Think independently. Live with conviction.</p>\n'
+        f'        <h1 class="visually-hidden">{html.escape(home["title"])}</h1>\n'
+        '        <div class="logo-stage">\n'
+        '          <div class="logo-halo" aria-hidden="true"></div>\n'
+        '          <div class="logo-frame">\n'
+        '            <img class="hero-logo" src="assets/images/her-conviction-logo.png" width="2172" height="724" alt="Her Conviction. Think independently. Live with conviction.">\n'
+        '            <span class="logo-shimmer" aria-hidden="true"></span>\n'
+        "          </div>\n"
+        "        </div>\n"
         '        <p class="promise">We don\'t tell women what to think. We give them the information to think for themselves.</p>\n'
         "      </div>\n"
         "    </section>\n"

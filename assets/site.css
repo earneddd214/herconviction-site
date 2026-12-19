@@ -113,8 +113,16 @@ a:hover {
 
 .logo-mark {
   display: block;
-  width: 3rem;
-  height: 3rem;
+  width: 3.15rem;
+  height: 3.15rem;
+  object-fit: contain;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.logo:hover .logo-mark,
+.logo:focus-visible .logo-mark {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 10px rgba(180, 154, 102, 0.7));
 }
 
 .logo-text {
@@ -198,6 +206,119 @@ a:hover {
 .masthead {
   padding: 2.4rem 0 1.6rem;
   border-bottom: 1px solid var(--brass);
+}
+
+.hero-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 2.2rem 0 2rem;
+  text-align: center;
+}
+
+.hero-showcase .kicker,
+.hero-showcase .promise {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-showcase .promise {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.logo-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0.4rem auto 0.2rem;
+  padding: 1.4rem 0.6rem 1.1rem;
+}
+
+.logo-halo {
+  position: absolute;
+  inset: 8% 12%;
+  background:
+    radial-gradient(ellipse at center, rgba(180, 154, 102, 0.38) 0%, rgba(135, 61, 87, 0.18) 38%, rgba(247, 241, 234, 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.logo-frame {
+  position: relative;
+  z-index: 1;
+  width: min(48rem, 100%);
+  padding: 1.15rem 1.2rem 1rem;
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid var(--brass);
+  animation: logo-reveal 1.05s ease both;
+}
+
+.hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(54, 35, 51, 0.22));
+  transition: transform 280ms ease, filter 280ms ease;
+}
+
+.logo-shimmer {
+  position: absolute;
+  inset: 1.15rem 1.2rem 1rem;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(247, 241, 234, 0) 36%,
+    rgba(180, 154, 102, 0.08) 44%,
+    rgba(247, 241, 234, 0.72) 50%,
+    rgba(135, 61, 87, 0.18) 56%,
+    rgba(247, 241, 234, 0) 64%
+  );
+  background-size: 240% 100%;
+  -webkit-mask-image: url("images/her-conviction-logo.png");
+  mask-image: url("images/her-conviction-logo.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  animation: logo-shimmer 7.5s ease-in-out infinite;
+}
+
+.logo-stage:hover .hero-logo,
+.logo-stage:focus-within .hero-logo {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 16px 24px rgba(54, 35, 51, 0.28)) drop-shadow(0 0 18px rgba(180, 154, 102, 0.45));
+}
+
+.logo-stage:hover .logo-halo,
+.logo-stage:focus-within .logo-halo {
+  filter: blur(6px);
+  opacity: 1;
+}
+
+@keyframes logo-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logo-shimmer {
+  0%,
+  62% {
+    background-position: 120% 0;
+  }
+  82% {
+    background-position: -20% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
 }
 
 .kicker {
@@ -518,6 +639,10 @@ a:hover {
   color: var(--ivory);
 }
 
+.site-footer .logo-mark {
+  filter: drop-shadow(0 0 8px rgba(180, 154, 102, 0.28));
+}
+
 .footer-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
@@ -593,5 +718,30 @@ a:hover {
 
   .masthead {
     padding-top: 1.6rem;
+  }
+
+  .logo-frame {
+    padding: 0.85rem 0.4rem 0.75rem;
+  }
+
+  .logo-shimmer {
+    inset: 0.85rem 0.4rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-frame,
+  .logo-shimmer,
+  .logo-mark,
+  .hero-logo {
+    animation: none;
+    transition: none;
+  }
+
+  .logo:hover .logo-mark,
+  .logo:focus-visible .logo-mark,
+  .logo-stage:hover .hero-logo,
+  .logo-stage:focus-within .hero-logo {
+    transform: none;
   }
 }
