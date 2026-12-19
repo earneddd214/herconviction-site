@@ -1,0 +1,235 @@
+# Decap CMS for Her Conviction.
+# GitHub login uses the OAuth proxy in base_url after that worker is deployed.
+# See README.md. Do not add the stylesheet, templates, or this file to a collection.
+
+backend:
+  name: github
+  repo: earneddd214/herconviction-site
+  branch: main
+  # base_url is the OAuth proxy origin, not the website address.
+  # Leave this unset until the Her Conviction login worker is deployed.
+  # auth_endpoint: auth
+
+publish_mode: editorial_workflow
+
+site_url: https://earneddd214.github.io/herconviction-site
+display_url: https://earneddd214.github.io/herconviction-site
+
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    identifier_field: title
+    sortable_fields:
+      - date
+      - title
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: string
+      - label: Date
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - label: Pillar
+        name: pillar
+        widget: select
+        options:
+          - { label: "Faith & Values", value: faith-values }
+          - { label: "Family & Parenting", value: family-parenting }
+          - { label: "Health & Wellness", value: health-wellness }
+          - { label: "Education", value: education }
+          - { label: "Career & Leadership", value: career-leadership }
+          - { label: "Politics & Civic Life", value: politics-civic-life }
+          - { label: "Culture & Media", value: culture-media }
+      - label: Content type
+        name: content_type
+        widget: select
+        options:
+          - Reporting
+          - Analysis
+          - Opinion
+          - Sponsored
+      - label: Summary
+        name: summary
+        widget: text
+      - label: Cover image
+        name: cover
+        widget: image
+        required: false
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        hint: One citation per line. Use real sources before publication.
+      - label: Sample preview
+        name: sample_preview
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn this on only for layout samples. Sample pages stay labeled as previews.
+      - label: Body
+        name: body
+        widget: markdown
+        buttons:
+          - bold
+          - italic
+          - link
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: With editorial workflow, unpublished work stays in Draft, In Review, or Ready. Turn Draft on to keep a file on main off the built site.
+
+  - name: pillars
+    label: Pillars
+    label_singular: Pillar
+    files:
+      - name: faith-values
+        label: Faith & Values
+        file: content/pillars/faith-values.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: family-parenting
+        label: Family & Parenting
+        file: content/pillars/family-parenting.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: health-wellness
+        label: Health & Wellness
+        file: content/pillars/health-wellness.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: education
+        label: Education
+        file: content/pillars/education.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: career-leadership
+        label: Career & Leadership
+        file: content/pillars/career-leadership.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: politics-civic-life
+        label: Politics & Civic Life
+        file: content/pillars/politics-civic-life.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: culture-media
+        label: Culture & Media
+        file: content/pillars/culture-media.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+
+  - name: pages
+    label: Static Pages
+    label_singular: Static Page
+    files:
+      - name: home
+        label: Home
+        file: content/home.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: about
+        label: About
+        file: content/about.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: editorial-policy
+        label: Editorial Policy
+        file: content/editorial-policy.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+      - name: privacy
+        label: Privacy Policy
+        file: content/privacy.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Navigation label, name: nav, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]

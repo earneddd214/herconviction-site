@@ -1,0 +1,7 @@
+# OAuth proxy for the Decap CMS editor.
+# Deploy steps are in README.md.
+# Do not attach herconviction.com to this worker.
+name = "herconviction-cms-auth"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
