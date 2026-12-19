@@ -804,11 +804,15 @@ def check_colors() -> None:
         return (lighter + 0.05) / (darker + 0.05)
 
     pairs = [
-        ("#362333", "#F7F1EA"),
         ("#F7F1EA", "#362333"),
-        ("#873D57", "#F7F1EA"),
+        ("#F7F1EA", "#2A1A28"),
+        ("#F7F1EA", "#422B3F"),
+        ("#D9CDD3", "#362333"),
+        ("#D9CDD3", "#422B3F"),
+        ("#D4B483", "#362333"),
+        ("#B49A66", "#362333"),
         ("#F7F1EA", "#873D57"),
-        ("#5A4454", "#F7F1EA"),
+        ("#362333", "#FCF9F4"),
     ]
     for foreground, background in pairs:
         ratio = contrast(foreground, background)
