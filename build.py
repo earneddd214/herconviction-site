@@ -615,8 +615,11 @@ def home_main(
         '        <p class="kicker">Private preview</p>\n'
         f'        <h1 class="visually-hidden">{html.escape(home["title"])}</h1>\n'
         '        <div class="logo-stage">\n'
-        '          <div class="logo-halo" aria-hidden="true"></div>\n'
         '          <div class="logo-frame">\n'
+        '            <span class="logo-tick logo-tick-tl" aria-hidden="true"></span>\n'
+        '            <span class="logo-tick logo-tick-tr" aria-hidden="true"></span>\n'
+        '            <span class="logo-tick logo-tick-bl" aria-hidden="true"></span>\n'
+        '            <span class="logo-tick logo-tick-br" aria-hidden="true"></span>\n'
         '            <img class="hero-logo" src="assets/images/her-conviction-logo.png" width="2172" height="724" alt="Her Conviction. Think independently. Live with conviction.">\n'
         '            <span class="logo-shimmer" aria-hidden="true"></span>\n'
         "          </div>\n"
