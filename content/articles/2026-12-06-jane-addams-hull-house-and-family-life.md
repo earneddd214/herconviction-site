@@ -23,9 +23,9 @@ The National Park Service records that Addams was born in Cedarville, Illinois, 
 
 Chicago in those decades drew workers into steel, clothing, and meatpacking. Many immigrant families lived in the Nineteenth Ward, in unsafe and unsanitary conditions. Hull House residents, many of them educated women, saw those conditions at close range. Some then worked for labor protections, cleaner streets, safer play spaces, and a juvenile court.
 
-Addams had visited Toynbee Hall in London and adapted the settlement idea to Chicago. The point was not charity at a distance. It was proximity: live near the need, learn from the people living it, and test ideas against actual households.
+Addams had visited Toynbee Hall in London and adapted the settlement idea to Chicago. The point was proximity: live near the need, learn from the people living it, and test ideas against actual households. Charity at a distance can miss the child who needs a safe place to play and the mother who needs practical help before a lecture.
 
-In *Democracy and Social Ethics* (1902), Addams wrote: “For action is indeed the sole medium of expression for ethics.” The Jane Addams Papers Project lists that sentence among quotations that can be verified in her own work. It is a useful line for family life as well as public reform. Care that never becomes action remains a feeling.
+In *Democracy and Social Ethics* (1902), Addams wrote: “For action is indeed the sole medium of expression for ethics.” The Jane Addams Papers Project lists that sentence among quotations that can be verified in her own work. It is a useful line for family life as well as public reform. Care that never becomes action remains a feeling. A household, a parish, and a neighborhood all depend on people willing to do the unglamorous work.
 
 ## What this story is not
 
@@ -33,9 +33,6 @@ Hull House is not a template for a modern parenting method. Addams’s later pac
 
 The Park Service notes that public opinion turned against her when she opposed U.S. entry into World War I. In 1931 she shared the Nobel Peace Prize with Nicholas Murray Butler. Those later chapters show that conviction can cost a reputation. The earlier chapter shows something quieter: that attention to families is itself a form of moral seriousness.
 
-## Takeaways
+Hull House was founded in Chicago in 1889 by Jane Addams and Ellen Gates Starr. It offered practical services, including childcare, to immigrant families. Addams’s ethic tied moral claims to action. Historical care for families is best described from institutional sources.
 
-- Hull House was founded in Chicago in 1889 by Jane Addams and Ellen Gates Starr.
-- It offered practical services, including childcare, to immigrant families.
-- Addams’s ethic tied moral claims to action.
-- Historical care for families is best described from institutional sources, not from legend.
+A reader today can take one durable thought from the Near West Side: the health of a community is hard to separate from the health of its homes. Civic concern that forgets the family has already lost the plot.

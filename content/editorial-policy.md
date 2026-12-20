@@ -24,7 +24,7 @@ A correction is for a factual error. A difference of interpretation can be addre
 
 Pieces appear in three forms:
 
-- **Article** — Reporting or Analysis with takeaways and a Sources list.
+- **Article** — Reporting or Analysis that closes in ordinary prose and includes a Sources list.
 - **Practical tips** — A structured guide or checklist a reader can use.
 - **Story** — A verified historical profile. Stories do not invent dialogue or private thoughts.
 
@@ -46,8 +46,10 @@ Health & Wellness and Family & Parenting coverage that touches medicine, mental 
 - Prefer systematic reviews, clinical guidelines, and primary studies over anecdotes.
 - Say when evidence is limited, mixed, or based on a small sample.
 - Do not present a personal story as proof that a treatment works.
-- Do not give individualized medical advice. Encourage readers to consult a qualified clinician for decisions about their own care.
+- Do not give individualized medical advice. Encourage readers to consult a qualified clinician for decisions about their own care, and to ask the questions genuine informed consent requires.
+- Honor patient autonomy, conscience, and a woman’s right to read beyond top-line public-health messaging.
 - Separate established clinical consensus from emerging or contested findings.
+- Treat human life, motherhood, and family stewardship with dignity. Do not use health coverage as a platform for pressure or contempt.
 
 If a health or family article cannot meet these standards, it should not run as Reporting.
 

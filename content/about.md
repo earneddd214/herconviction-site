@@ -4,7 +4,7 @@ nav: About
 summary: What Her Conviction is for, and how to reach the editors.
 ---
 
-Her Conviction is an editorial publication. The tagline is **Think independently. Live with conviction.**
+Her Conviction is an editorial publication for women who want to think for themselves. The tagline is **Think independently. Live with conviction.** The work is written in a warm, grounded voice that takes faith, family, personal responsibility, and civic stewardship seriously, while leaving the reader free to judge.
 
 ## Mission
 

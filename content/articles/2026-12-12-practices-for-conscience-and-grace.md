@@ -14,19 +14,19 @@ sources:
   - "National Park Service. Sojourner Truth. https://www.nps.gov/people/sojourner-truth.htm"
 ---
 
-Conscience is easier to praise than to practice. The habits below are offered as tools, not as a rule of life for every reader. A woman can keep what fits her tradition and leave what does not.
+Conscience is easier to praise than to practice. The habits below are offered as tools. A woman can keep what fits her tradition and leave what does not. Faith, where it is living, already asks for this kind of honesty: examine the heart, tell the truth, and refuse to win by cruelty.
 
 ## 1. Write the conviction in one plain sentence
 
-If a belief cannot be stated without a slogan, it is not yet ready for a hard conversation. Write the sentence. Then write the strongest reason you have for it.
+If a belief cannot be stated without a slogan, it is not yet ready for a hard conversation. Write the sentence. Then write the strongest reason you have for it. A conviction that can be spoken plainly is easier to live, and easier to explain to a child.
 
 ## 2. Name what would change your mind
 
-A conviction that nothing could revise is difficult to distinguish from a mood. Ask: what evidence, experience, or argument would require me to refine this? If the honest answer is “nothing,” pause before you speak.
+A conviction that nothing could revise is difficult to distinguish from a mood. Ask: what evidence, experience, or argument would require me to refine this? If the honest answer is “nothing,” pause before you speak. Humility before God and neighbor is a strength. It is not the same as having no view.
 
 ## 3. Separate the person from the claim
 
-You can reject an argument and still refuse contempt. Bethune’s line is a useful check: “Love builds. It is positive and helpful. It is more beneficial than hate.” Courtesy is not agreement. It is a refusal to win by humiliation.
+You can reject an argument and still refuse contempt. Bethune’s line is a useful check: “Love builds. It is positive and helpful. It is more beneficial than hate.” Courtesy is a refusal to win by humiliation. Agreement can wait. Dignity should not.
 
 ## 4. Read a primary source before a commentary
 
@@ -34,11 +34,11 @@ If a debate is about a scripture, a church statement, a court opinion, or a publ
 
 ## 5. Keep one friendship across a real disagreement
 
-Choose a person you respect who does not share one of your serious convictions. Practice stating her view fairly. This is not a demand to split the difference. It is practice in seeing a human being where a caricature is easier.
+Choose a person you respect who does not share one of your serious convictions. Practice stating her view fairly. This is practice in seeing a human being where a caricature is easier. Neighbor-love includes the neighbor who votes, worships, or reasons differently.
 
 ## 6. Repair quickly when you have been unfair
 
-If you overstated, mocked, or repeated a claim you had not checked, say so. A correction is not a collapse of conviction. It is evidence that truth matters more than winning the hour.
+If you overstated, mocked, or repeated a claim you had not checked, say so. A correction is evidence that truth matters more than winning the hour. Confession, in ordinary speech, is still a moral act.
 
 ## 7. Act on the conviction in a small, concrete way
 
@@ -53,4 +53,4 @@ At the end of a week, ask:
 - Did I treat anyone as a prop in my argument?
 - Did my private conduct match the values I named in public?
 
-These practices will not make a culture quieter. They can make a woman’s judgment harder to rent.
+These practices will not make a culture quieter. They can make a woman’s judgment harder to rent, and her household a little more truthful.

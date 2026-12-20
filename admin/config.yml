@@ -96,6 +96,7 @@ collections:
       - label: Body
         name: body
         widget: markdown
+        hint: Close the piece in ordinary prose, without a separate labeled summary heading or box.
         buttons:
           - bold
           - italic

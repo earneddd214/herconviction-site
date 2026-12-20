@@ -21,6 +21,8 @@ Frances Perkins is a useful figure for a career pillar because her public work w
 
 The Department of Labor records that she was born in Massachusetts and graduated from Mount Holyoke College. She trained as a social worker, worked in settlement houses, and became involved in the reform efforts that followed the Triangle Shirtwaist Company fire in New York City. The National Park Service states that in 1911 she witnessed the deaths of 146 people, mostly women, in that fire. Several stairwell doors had been locked. Many victims were trapped.
 
+Those deaths were a moral fact before they were a policy debate. Young working women died behind locked doors. A serious public servant could not look away and call it the price of industry.
+
 ## From witness to official
 
 After the fire, Perkins advocated for safer factories, limits on women’s working hours, and a minimum wage. She served on New York industrial bodies and, under Governor Franklin D. Roosevelt, became the state’s industrial commissioner. The Labor Department notes that she was the first woman to hold that New York post.
@@ -37,11 +39,8 @@ Perkins’s own later writing, preserved in Social Security Administration excer
 
 A reader does not have to adopt Perkins’s politics to learn from her method. She saw a fact — workers dying behind locked doors — and spent years on the unglamorous work of inspection, testimony, and statute. She accepted high office without treating it as a stage. She kept a public promise of candor about what she knew.
 
-That is principled leadership: not a speech about courage, but a career organized around what she had seen and what she could verify.
+That is principled leadership: a career organized around what she had seen and what she could verify. Public office, at its best, is stewardship. It is work done on behalf of people who cannot inspect every factory door themselves.
 
-## Takeaways
+Perkins witnessed the Triangle Shirtwaist Factory fire on March 25, 1911, in which 146 people died. She became U.S. Secretary of Labor on March 4, 1933, the first woman in a presidential cabinet. She served until 1945 and was a principal architect of the Social Security Act. Her example joins moral seriousness to administrative work.
 
-- Perkins witnessed the Triangle Shirtwaist Factory fire on March 25, 1911, in which 146 people died.
-- She became U.S. Secretary of Labor on March 4, 1933, the first woman in a presidential cabinet.
-- She served until 1945 and was a principal architect of the Social Security Act.
-- Her example joins moral seriousness to administrative work.
+A woman in any workplace can take the method without copying the century: see clearly, tell the truth about what was seen, and stay long enough to do the unglamorous part.

@@ -17,7 +17,7 @@ sources:
 
 A headline about a bill is a claim about a document most readers have not opened. A headline about a local budget is often a claim about a spreadsheet most residents have not seen. Civic independence begins when a woman can find the document, read the operative lines, and only then decide what she thinks.
 
-This guide is nonpartisan. It does not tell a reader how to vote.
+Constitutional liberty is kept, in part, by citizens who can read the law. This guide does not tell a reader how to vote. It helps her see what is actually being proposed.
 
 ## Find the actual bill
 
@@ -45,7 +45,7 @@ Then ask:
 - What is the enforcement mechanism?
 - What does the text not do, despite the headline?
 
-If a commentary cannot point to section numbers, treat it as opinion until you have checked.
+If a commentary cannot point to section numbers, treat it as opinion until you have checked. Limited, readable law is easier for a free people to supervise. Vague grants of power deserve a second look.
 
 ## Local budgets are civic documents too
 
@@ -60,7 +60,7 @@ When you open a local budget, look for:
 - Debt, reserves, and pension or benefit lines if they are shown
 - The hearing date and how a resident can comment
 
-A budget is a moral document in numerical form. It shows what a community is actually choosing.
+A budget is a moral document in numerical form. It shows what a community is actually choosing — including what it is willing to take from households in order to spend.
 
 ## A 30-minute civic check
 
@@ -72,9 +72,6 @@ A budget is a moral document in numerical form. It shows what a community is act
 
 Abigail Adams, writing to John Adams on March 31, 1776, asked that the new code of laws “Remember the Ladies.” She was asking to be considered in the text, not in a later speech about the text. That is still the civic habit: go to the document.
 
-## Takeaways
+Open the bill or budget before adopting a verdict. Bill nicknames and headlines are not the law. Federal FOIA does not cover state and local records; local rules do. A budget shows priorities more clearly than a campaign sentence.
 
-- Open the bill or budget before adopting a verdict.
-- Bill nicknames and headlines are not the law.
-- Federal FOIA does not cover state and local records; local rules do.
-- A budget shows priorities more clearly than a campaign sentence.
+A citizen who can read the document is harder to stampede. That is a quiet form of patriotism.

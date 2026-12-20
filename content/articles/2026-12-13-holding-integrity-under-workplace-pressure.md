@@ -14,9 +14,9 @@ sources:
   - "Her Conviction. Goal: replace noise and prescriptive talking points with clear information and respectful inquiry."
 ---
 
-Workplace pressure rarely arrives as a villain’s speech. It arrives as a deadline, a joke, a request to “just make the slide cleaner,” or a hint that raising a concern will mark a person as difficult. Integrity in those moments is a sequence of small, documented choices.
+Workplace pressure rarely arrives as a villain’s speech. It arrives as a deadline, a joke, a request to “just make the slide cleaner,” or a hint that raising a concern will mark a person as difficult. Integrity in those moments is a sequence of small, documented choices. A woman’s name is attached to her work. That is reason enough to keep the record clean.
 
-This guide is practical, not legal advice. If a situation involves harassment, discrimination, safety, or retaliation, a qualified employment lawyer or the relevant public agency is the right next source.
+This guide is practical. If a situation involves harassment, discrimination, safety, or retaliation, a qualified employment lawyer or the relevant public agency is the right next source.
 
 ## 1. Slow the moment down
 
@@ -28,7 +28,7 @@ Write what you know, what you do not know, and what you were asked to do. Separa
 
 ## 3. Offer a truthful alternative
 
-If a number is incomplete, propose the accurate version and the caveat. If a deadline is unsafe, propose the earliest honest date. Integrity is stronger when it comes with a workable option.
+If a number is incomplete, propose the accurate version and the caveat. If a deadline is unsafe, propose the earliest honest date. Integrity is stronger when it comes with a workable option. Personal responsibility includes offering a better path, not only refusing a bad one.
 
 ## 4. Do not invent certainty
 
@@ -40,15 +40,15 @@ Save dates, names, documents, and your own contemporaneous notes, within the rul
 
 ## 6. Escalate on the merits
 
-If you must raise a concern, take it to the person with authority to act, and keep the account factual. Avoid a crowd of spectators. The goal is a correction, not a performance.
+If you must raise a concern, take it to the person with authority to act, and keep the account factual. Avoid a crowd of spectators. The goal is a correction. Theater can wait.
 
 ## 7. Refuse the loyalty test that requires a falsehood
 
-A team can ask for discretion, speed, and good faith. It cannot reasonably ask a person to certify what she knows to be untrue. If the request crosses that line, pause, document, and seek advice.
+A team can ask for discretion, speed, and good faith. It cannot reasonably ask a person to certify what she knows to be untrue. Loyalty to a workplace does not outrank loyalty to the truth. If the request crosses that line, pause, document, and seek advice.
 
 ## 8. Repair if you went along
 
-If you shaded a fact and later see it, correct it. A delayed correction is better than a defended error.
+If you shaded a fact and later see it, correct it. A delayed correction is better than a defended error. Repair is a form of self-respect.
 
 ## A pocket card
 
@@ -58,4 +58,4 @@ If you shaded a fact and later see it, correct it. A delayed correction is bette
 - Who needs to see that version?
 - What record will exist tomorrow?
 
-Pressure fades. A false statement stays in the file. A woman who can keep those two facts in view is already leading, whether or not she has the title.
+Pressure fades. A false statement stays in the file. A woman who can keep those two facts in view is already leading, whether or not she has the title. Conscience travels to work with her. It does not wait in the parking lot.
