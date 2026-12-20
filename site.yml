@@ -1,4 +1,2 @@
-# Change this one line when herconviction.com is approved for launch.
-# Preview: https://earneddd214.github.io/herconviction-site/
-# Launch:  https://herconviction.com/
-base_url: https://earneddd214.github.io/herconviction-site/
+# Public production site.
+base_url: https://herconviction.com/

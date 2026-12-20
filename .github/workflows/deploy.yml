@@ -1,6 +1,6 @@
 # Builds the static site and publishes it to GitHub Pages.
-# Preview URL: https://earneddd214.github.io/herconviction-site/
-# Do not add a CNAME file until herconviction.com is approved.
+# Production URL: https://herconviction.com/
+# build.py writes dist/CNAME so GitHub Pages can bind the custom domain.
 name: Deploy GitHub Pages
 
 on:

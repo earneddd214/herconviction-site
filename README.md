@@ -1,10 +1,10 @@
 # Her Conviction
 
-Private Phase 3 preview of the Her Conviction editorial site. The public domain `herconviction.com` is not connected. Search engines are asked not to index this preview.
+Public editorial site for Her Conviction, published at <https://herconviction.com/>.
 
 Page text lives in [`content/`](content/). One stylesheet, [`assets/site.css`](assets/site.css), is shared by every page.
 
-The preview is published from `main` at <https://earneddd214.github.io/herconviction-site/> after GitHub Pages is set to GitHub Actions.
+The site is published from `main` after GitHub Pages is set to GitHub Actions. `build.py` writes `dist/CNAME` with `herconviction.com` so Pages can bind the custom domain.
 
 ## Preview locally
 
@@ -19,16 +19,16 @@ Open <http://localhost:8000/>.
 `build.py` reads [`site.yml`](site.yml). That file currently sets:
 
 ```yaml
-base_url: https://earneddd214.github.io/herconviction-site/
+base_url: https://herconviction.com/
 ```
 
-Canonical URLs, the 404 page, and the published editor config follow that value. Page links and assets are relative, so the same build also works under the project path `/herconviction-site/`.
+Canonical URLs, the 404 page, the sitemap, and the published editor config follow that value. Page links and assets use root-relative `/` paths so CSS, images, pillar pages, articles, and `/admin/` work at the custom domain.
 
 ## Editorial desk
 
-Editors draft in Decap CMS at `/admin/` on the published preview:
+Editors draft in Decap CMS at `/admin/` on the published site:
 
-<https://earneddd214.github.io/herconviction-site/admin/>
+<https://herconviction.com/admin/>
 
 The desk uses `publish_mode: editorial_workflow`:
 
@@ -45,21 +45,19 @@ Collections:
 - **Pillars** — the seven pillar pages in `content/pillars/`.
 - **Static Pages** — Home, About, Editorial Policy, and Privacy Policy.
 
-The preview is populated with original articles, practical tips, historical stories, and attributed quotes across all seven pillars. Sample layout pieces are no longer published.
+The site is populated with original articles, practical tips, historical stories, and attributed quotes across all seven pillars.
 
 GitHub login for `/admin/` needs an OAuth proxy, because GitHub Pages cannot hold the client secret. The worker source is in [`cms-auth/`](cms-auth/). After that worker is deployed, set `backend.base_url` in [`admin/config.yml`](admin/config.yml) to the worker origin and set `auth_endpoint` to `auth`. Do not put the client secret in this repository.
 
 Until that login is connected, editors can still change the Markdown files in `content/` and commit them to `main`.
 
-## Connect herconviction.com after approval
+## Custom domain
 
-Do not add a `CNAME` file until launch is approved.
-
-1. Change the one line in [`site.yml`](site.yml) to `base_url: https://herconviction.com/`.
-2. Add a repo-root `CNAME` file whose only line is `herconviction.com`.
+1. [`site.yml`](site.yml) sets `base_url: https://herconviction.com/`.
+2. `build.py` writes `dist/CNAME` whose only line is `herconviction.com`.
 3. Point DNS at GitHub Pages, then set the custom domain in the repository Pages settings.
-4. Rebuild. Canonical links, the 404 page, and the editor `site_url` will follow `site.yml`.
-5. Remove the preview `noindex` tags and the `Disallow: /` rule in `robots.txt` only when the site is approved for public launch.
+4. Rebuild. Canonical links, the 404 page, the sitemap, and the editor `site_url` follow `site.yml`.
+5. [`robots.txt`](robots.txt) allows crawling and points to `https://herconviction.com/sitemap.xml`.
 
 ## Contact
 
