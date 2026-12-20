@@ -66,6 +66,15 @@ collections:
           - Analysis
           - Opinion
           - Sponsored
+      - label: Format
+        name: format
+        widget: select
+        default: Article
+        options:
+          - { label: "Article", value: Article }
+          - { label: "Practical tips", value: Tips }
+          - { label: "Story & history", value: Story }
+        hint: Article is reporting or analysis. Tips are practical guides. Story is a verified historical profile.
       - label: Summary
         name: summary
         widget: text
@@ -102,6 +111,57 @@ collections:
         default: false
         required: false
         hint: With editorial workflow, unpublished work stays in Draft, In Review, or Ready. Turn Draft on to keep a file on main off the built site.
+
+  - name: quotes
+    label: Quotes
+    label_singular: Quote
+    folder: content/quotes
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{attribution}}"
+    identifier_field: attribution
+    fields:
+      - label: Quote
+        name: quote
+        widget: text
+        hint: Use only a verified quotation. Do not invent or paraphrase inside quotation marks.
+      - label: Attribution
+        name: attribution
+        widget: string
+      - label: Source
+        name: source
+        widget: string
+        hint: Name the document, speech, or archive a reader can inspect.
+      - label: Pillar
+        name: pillar
+        widget: select
+        required: false
+        options:
+          - { label: "Faith & Values", value: faith-values }
+          - { label: "Family & Parenting", value: family-parenting }
+          - { label: "Health & Wellness", value: health-wellness }
+          - { label: "Education", value: education }
+          - { label: "Career & Leadership", value: career-leadership }
+          - { label: "Politics & Civic Life", value: politics-civic-life }
+          - { label: "Culture & Media", value: culture-media }
+      - label: Featured on the homepage
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
+        hint: Leave the body empty. The quotation lives in the Quote field.
 
   - name: pillars
     label: Pillars
