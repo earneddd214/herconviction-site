@@ -392,6 +392,167 @@ a:hover {
   font-size: 1.1rem;
 }
 
+.statement {
+  padding: 2rem 0 1.7rem;
+}
+
+.home-intro {
+  padding: 0.15rem 0 0.35rem;
+}
+
+.home-intro .prose {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.statement-card {
+  position: relative;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.7rem 2.5rem 2.35rem;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(182, 131, 145, 0.12), transparent 52%),
+    var(--aubergine-deep);
+  border: 1px solid var(--brass);
+  box-shadow:
+    inset 0 0 0 7px var(--aubergine-deep),
+    inset 0 0 0 8px rgba(180, 154, 102, 0.72),
+    0 20px 48px rgba(0, 0, 0, 0.34);
+}
+
+.statement-tick {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  pointer-events: none;
+  border-color: var(--brass);
+  border-style: solid;
+}
+
+.statement-tick-tl {
+  top: 0.55rem;
+  left: 0.55rem;
+  border-width: 1px 0 0 1px;
+}
+
+.statement-tick-tr {
+  top: 0.55rem;
+  right: 0.55rem;
+  border-width: 1px 1px 0 0;
+}
+
+.statement-tick-bl {
+  bottom: 0.55rem;
+  left: 0.55rem;
+  border-width: 0 0 1px 1px;
+}
+
+.statement-tick-br {
+  right: 0.55rem;
+  bottom: 0.55rem;
+  border-width: 0 1px 1px 0;
+}
+
+.statement-eyebrow {
+  margin: 0 0 1.05rem;
+  color: var(--brass);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.statement-card h2 {
+  margin: 0;
+  color: var(--ivory);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.statement-question {
+  margin: 0.85rem 0 0;
+  color: var(--mauve);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.28rem, 2.6vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.statement-emblem {
+  display: grid;
+  place-items: center;
+  margin: 1.35rem 0 1.45rem;
+  color: var(--brass);
+}
+
+.statement-compass {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  filter: drop-shadow(0 0 10px rgba(180, 154, 102, 0.28));
+}
+
+.statement-copy {
+  max-width: 38.5rem;
+  margin: 0 auto;
+  color: var(--ivory);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.statement-copy + .statement-copy {
+  margin-top: 1.05rem;
+}
+
+.statement-action {
+  margin: 1.7rem 0 0;
+}
+
+.statement-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(24rem, 100%);
+  min-height: 3.15rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--roseberry);
+  border: 1px solid transparent;
+  color: var(--ivory);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.statement-cta:hover,
+.statement-cta:focus-visible {
+  background: #9a4d68;
+  border-color: rgba(247, 241, 234, 0.28);
+  color: var(--ivory);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+.statement-tagline {
+  margin: 1.25rem 0 0;
+  color: var(--brass);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+#pillars {
+  scroll-margin-top: 1.25rem;
+}
+
 .page-banner,
 .article-header {
   padding: 2rem 0 1.4rem;
@@ -436,7 +597,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
   gap: 2rem;
-  padding: 2.2rem 0;
+  padding: 1.55rem 0 2.2rem;
 }
 
 .featured-copy h2 {
@@ -782,13 +943,43 @@ a:hover {
       inset 0 0 0 6px var(--brass),
       0 18px 44px rgba(0, 0, 0, 0.35);
   }
+
+  .statement {
+    padding: 1.45rem 0 1.35rem;
+  }
+
+  .featured {
+    padding-top: 1.3rem;
+  }
+
+  .statement-card {
+    padding: 2rem 1.15rem 1.7rem;
+    box-shadow:
+      inset 0 0 0 5px var(--aubergine-deep),
+      inset 0 0 0 6px rgba(180, 154, 102, 0.72),
+      0 16px 36px rgba(0, 0, 0, 0.32);
+  }
+
+  .statement-copy {
+    font-size: 1rem;
+  }
+
+  .statement-cta {
+    width: 100%;
+    letter-spacing: 0.06em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .logo-frame,
   .logo-shimmer,
   .logo-mark,
-  .hero-logo {
+  .hero-logo,
+  .statement-cta {
     animation: none;
     transition: none;
   }
@@ -796,7 +987,9 @@ a:hover {
   .logo:hover .logo-mark,
   .logo:focus-visible .logo-mark,
   .logo-stage:hover .logo-frame,
-  .logo-stage:focus-within .logo-frame {
+  .logo-stage:focus-within .logo-frame,
+  .statement-cta:hover,
+  .statement-cta:focus-visible {
     transform: none;
   }
 }

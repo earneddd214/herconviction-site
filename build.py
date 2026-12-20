@@ -608,7 +608,38 @@ def home_main(
             f"          {listing}\n"
             "        </article>"
         )
-    intro = f'    <div class="wrap"><div class="prose">{body_html}</div></div>\n' if body_html else ""
+    intro = f'    <div class="wrap home-intro"><div class="prose">{body_html}</div></div>\n' if body_html else ""
+    compass = (
+        '<svg class="statement-compass" viewBox="0 0 72 72" width="56" height="56" '
+        'aria-hidden="true" focusable="false">'
+        '<circle cx="36" cy="36" r="33.1" fill="none" stroke="currentColor" stroke-width="1.35"/>'
+        '<circle cx="36" cy="36" r="29.2" fill="none" stroke="currentColor" stroke-width="0.55" opacity="0.7"/>'
+        '<polygon fill="currentColor" points="36.00,9.80 37.97,31.24 46.32,25.68 40.76,34.03 '
+        '62.20,36.00 40.76,37.97 46.32,46.32 37.97,40.76 36.00,62.20 34.03,40.76 25.68,46.32 '
+        '31.24,37.97 9.80,36.00 31.24,34.03 25.68,25.68 34.03,31.24"/>'
+        '<circle cx="36" cy="36" r="2.15" fill="currentColor"/>'
+        "</svg>"
+    )
+    statement = (
+        '    <section class="statement" aria-labelledby="statement-heading">\n'
+        '      <div class="wrap">\n'
+        '        <div class="statement-card">\n'
+        '          <span class="statement-tick statement-tick-tl" aria-hidden="true"></span>\n'
+        '          <span class="statement-tick statement-tick-tr" aria-hidden="true"></span>\n'
+        '          <span class="statement-tick statement-tick-bl" aria-hidden="true"></span>\n'
+        '          <span class="statement-tick statement-tick-br" aria-hidden="true"></span>\n'
+        '          <p class="statement-eyebrow">Her Conviction</p>\n'
+        '          <h2 id="statement-heading">So many voices.</h2>\n'
+        '          <p class="statement-question">What do your convictions tell you?</p>\n'
+        f'          <div class="statement-emblem">{compass}</div>\n'
+        "          <p class=\"statement-copy\">In a world constantly telling women what to believe, how to live, and who to become, Her Conviction is a space to question, discover, and think independently.</p>\n"
+        "          <p class=\"statement-copy\">Through reliable information and meaningful conversations, we empower women to make informed decisions for themselves, their families, their communities, and their country.</p>\n"
+        '          <p class="statement-action"><a class="statement-cta" href="#pillars">Discover Her Conviction</a></p>\n'
+        '          <p class="statement-tagline">Think independently. Live with conviction.</p>\n'
+        "        </div>\n"
+        "      </div>\n"
+        "    </section>\n"
+    )
     return (
         '    <section class="masthead hero-showcase">\n'
         '      <div class="wrap">\n'
@@ -627,6 +658,7 @@ def home_main(
         '        <p class="promise">We don\'t tell women what to think. We give them the information to think for themselves.</p>\n'
         "      </div>\n"
         "    </section>\n"
+        f"{statement}"
         f"{intro}"
         f"{featured}\n"
         '    <section class="promise-band">\n'
@@ -635,7 +667,7 @@ def home_main(
         "        <p>Equip women with reliable information, thoughtful perspectives and a supportive community so they can question assumptions, evaluate evidence and make informed decisions in line with their values.</p>\n"
         "      </div>\n"
         "    </section>\n"
-        '    <section class="section">\n'
+        '    <section class="section" id="pillars">\n'
         '      <div class="wrap">\n'
         "        <h2>Seven pillars</h2>\n"
         '        <div class="pillar-grid">\n'
@@ -811,6 +843,8 @@ def check_colors() -> None:
         ("#D9CDD3", "#422B3F"),
         ("#D4B483", "#362333"),
         ("#B49A66", "#362333"),
+        ("#B49A66", "#2A1A28"),
+        ("#B68391", "#2A1A28"),
         ("#F7F1EA", "#873D57"),
         ("#362333", "#FCF9F4"),
     ]
@@ -1076,6 +1110,17 @@ def build() -> None:
             fail(f"home page is missing pillar {pillar['title']}")
     if "We don't tell women what to think." not in home_html:
         fail("home page is missing the editorial promise")
+    for line in (
+        "So many voices.",
+        "What do your convictions tell you?",
+        "In a world constantly telling women what to believe, how to live, and who to become, Her Conviction is a space to question, discover, and think independently.",
+        "Through reliable information and meaningful conversations, we empower women to make informed decisions for themselves, their families, their communities, and their country.",
+        "Discover Her Conviction",
+        'href="#pillars"',
+        'id="pillars"',
+    ):
+        if line not in home_html:
+            fail(f"home page is missing the statement section text: {line}")
     if len(articles) != 3:
         fail("preview build expects the three sample articles")
     for article in articles:
