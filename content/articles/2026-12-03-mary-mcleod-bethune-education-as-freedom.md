@@ -25,6 +25,8 @@ On October 3, 1904, she established the Daytona Literary and Industrial Training
 
 Another Park Service account notes that within the first year the school was serving about 30 female students, and that the curriculum later included high-school work in mathematics, science, English, business, and foreign language, alongside practical training.
 
+Faith in God was not a decorative phrase in her account of the beginning. It was part of the foundation she named. A reader can honor that without turning her life into a slogan.
+
 ## Beyond the campus
 
 Bethune’s educational work opened into civic leadership. She served as president of the National Association of Colored Women, founded the National Council of Negro Women on December 5, 1935, and advised presidents. The Park Service records that Franklin D. Roosevelt appointed her Director of the Division of Negro Affairs in the National Youth Administration, making her the first African American woman to head a federal agency. She died on May 18, 1955, and is buried on the campus of her school.
@@ -35,11 +37,8 @@ In the “Last Will and Testament” published in *Ebony* in August 1955, she wr
 
 Bethune did not wait for equal funding or a welcoming system. A Park Service essay notes the disparity she faced in Florida school spending for Black and white children. She built an institution anyway, then used the ballot, the club movement, and federal service to widen the circle of people who could learn.
 
-For a reader today, the usable lesson is not nostalgia. It is the habit of treating education as something to inspect, support, and, when necessary, build — and of refusing the idea that a girl’s mind is a secondary concern.
+She treated a girl’s mind as a serious trust. That conviction still belongs in any honest conversation about education: literacy is a form of freedom, and a child who cannot read is less able to think, work, worship, and take part in civic life.
 
-## Takeaways
+Bethune was born July 10, 1875, in Mayesville, South Carolina. She opened her Daytona school for girls on October 3, 1904. The school became Bethune-Cookman; she later led the National Council of Negro Women. Her public legacy joins education, civic leadership, and a written ethic of love over hate.
 
-- Bethune was born July 10, 1875, in Mayesville, South Carolina.
-- She opened her Daytona school for girls on October 3, 1904.
-- The school became Bethune-Cookman; she later led the National Council of Negro Women.
-- Her public legacy joins education, civic leadership, and a written ethic of love over hate.
+For a reader today, the usable lesson is the habit of treating education as something to inspect, support, and, when necessary, build — and of refusing the idea that a girl’s mind is a secondary concern.

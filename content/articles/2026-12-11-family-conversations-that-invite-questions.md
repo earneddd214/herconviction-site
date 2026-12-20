@@ -14,7 +14,7 @@ sources:
   - "Library of Congress. Teacher's Guide: Analyzing Primary Sources. https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/guides/"
 ---
 
-A family conversation does not need a curriculum. It needs a few repeatable habits. The list below is a guide, not a clinical program. Adjust it to the child’s age, language, and needs.
+A family conversation does not need a curriculum. It needs a few repeatable habits, and adults willing to keep them. The list below is a guide. Adjust it to the child’s age, language, and needs. The parent still sets the tone of the house.
 
 ## Set the terms of the talk
 
@@ -23,7 +23,7 @@ A family conversation does not need a curriculum. It needs a few repeatable habi
 - “I don’t know yet” is an allowed answer.
 - Mockery ends the conversation.
 
-These rules protect younger children and tired adults alike.
+These rules protect younger children and tired adults alike. They also teach a child that speech is a moral act: words can honor a person or wound one.
 
 ## Use questions that open, rather than trap
 
@@ -35,13 +35,13 @@ Try:
 - Who else might see this differently?
 - What do we still need to find out?
 
-The Library of Congress primary-source guides use a similar movement: observe, reflect, question, and decide what to investigate next. Families can use a simpler version at the table.
+The Library of Congress primary-source guides use a similar movement: observe, reflect, question, and decide what to investigate next. Families can use a simpler version at the table. A father or mother who asks “What makes you think that?” is already teaching intellectual honesty.
 
 ## Match the practice to the age
 
 The CDC’s preschool guidance includes reading together, helping with simple chores, giving a limited number of simple choices, and walking a child through problem-solving when upset. Those are conversation practices as much as parenting tips. A preschooler can choose a book and say what she noticed on the cover. An older child can compare two accounts of the same event.
 
-The CDC also advises keeping screens out of a preschooler’s bedroom and limiting screen time. A conversation habit is easier to build if the loudest voice in the room is not always a device.
+The CDC also advises keeping screens out of a preschooler’s bedroom and limiting screen time. A conversation habit is easier to build if the loudest voice in the room is not always a device. Family attention is a form of stewardship. Children notice who is actually present.
 
 ## A twenty-minute weekly practice
 
@@ -51,14 +51,14 @@ The CDC also advises keeping screens out of a preschooler’s bedroom and limiti
 4. Look up one fact together from a library, museum, or government source if the question is factual.
 5. Let each person say what she still thinks, including “I’m not sure.”
 
-Stop while the talk is still interesting.
+Stop while the talk is still interesting. A short, faithful habit will outlast a grand plan that never happens.
 
 ## When a topic is too hot
 
-Some subjects — illness, divorce, violence, a family grief — are not practice debates. Name the limit. Offer comfort. Return to inquiry when the child is safe enough to think.
+Some subjects — illness, divorce, violence, a family grief — are not practice debates. Name the limit. Offer comfort. Return to inquiry when the child is safe enough to think. Protection is part of parental love. Not every adult argument belongs in a child’s hearing.
 
 ## After a hard conversation
 
-If you shut a question down too quickly, you can reopen it: “I answered too fast. Ask me again.” Repair teaches more than a perfect script.
+If you shut a question down too quickly, you can reopen it: “I answered too fast. Ask me again.” Repair teaches more than a perfect script. Children learn humility by watching adults practice it.
 
-The goal is not a household of miniature lawyers. It is a household where a child learns that her mind is welcome, and that other people’s minds are real.
+The goal is a household where a child learns that her mind is welcome, that other people’s minds are real, and that the adults in the home are still responsible for what is taught, permitted, and refused.

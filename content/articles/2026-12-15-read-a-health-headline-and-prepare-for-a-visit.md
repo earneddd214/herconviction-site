@@ -16,7 +16,7 @@ sources:
   - "Agency for Healthcare Research and Quality. The 10 Questions You Should Know. https://www.ahrq.gov/questions/10questions.html"
 ---
 
-A health headline is a claim in a hurry. A clinical study is a method with limits. Informed judgment starts when a reader can tell the two apart, then carry the remaining questions into a real appointment.
+A health headline is a claim in a hurry. A clinical study is a method with limits. Informed judgment starts when a reader can tell the two apart, then carry the remaining questions into a real appointment. Medical freedom begins there: with the right to understand what is being proposed, to ask what else is possible, and to decide without being hurried past her own conscience.
 
 This guide is educational. It does not diagnose, prescribe, or replace a clinician.
 
@@ -32,7 +32,7 @@ For a news story about medical research, MedlinePlus suggests asking:
 - What type of study was it?
 - Who paid for the research?
 
-If the story cannot answer those questions, the headline is ahead of the evidence.
+If the story cannot answer those questions, the headline is ahead of the evidence. Top-line public-health messaging can be useful. It is still a summary. A woman is entitled to the study, the limits, and the unanswered questions.
 
 ## Name the study design
 
@@ -80,8 +80,10 @@ The Agency for Healthcare Research and Quality’s “Questions Are the Answer�
 9. Which hospital is best for my needs?
 10. How many times have you done this procedure?
 
+A woman making decisions for a child, a pregnancy, or an aging parent carries those questions on someone else’s behalf as well. She may look for a clinician who will answer plainly, discuss alternatives, and respect religious or moral conscience. Seeking that kind of care is part of responsible stewardship, not a failure of trust.
+
 ## After the visit
 
 Write down what was decided, what you are watching for, and when you will hear results. If a later headline contradicts the plan, do not switch course on the headline alone. Take the new claim, and its source, back to the clinician who knows your history.
 
-Independent thinking in health is not suspicion of every institution. It is the habit of asking what was studied, in whom, and what remains unknown — then making the decision with the person responsible for your care.
+Independent thinking in health is the habit of asking what was studied, in whom, and what remains unknown — then making the decision with the person responsible for care. Consent that cannot survive a hard question is not yet informed. A woman who leaves the exam room understanding the choice in front of her has already done a serious piece of family stewardship.

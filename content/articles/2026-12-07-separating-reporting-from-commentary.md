@@ -15,7 +15,7 @@ sources:
   - "Her Conviction Editorial Policy. Opinion and sponsored labeling."
 ---
 
-Media literacy is not a mood of suspicion. It is a set of repeatable checks. The list below can be used on a news story, a newsletter, a video, or a post. It is adapted from public guidance on evaluating information and from ordinary editorial distinctions.
+Media literacy is a set of repeatable checks. The list below can be used on a news story, a newsletter, a video, or a post. It is adapted from public guidance on evaluating information and from ordinary editorial distinctions. A free mind is harder to herd when it can tell a fact from a feeling.
 
 ## 1. Identify the form
 
@@ -49,11 +49,11 @@ A single outlet can be wrong. Compare with another newsroom, an official record,
 
 ## 6. Watch the incentive
 
-Ask why this item is in front of you. Is it informing, persuading, selling, or harvesting attention? MedlinePlus warns against dramatic writing and claims that sound too good to be true. The same warning applies to political and cultural claims.
+Ask why this item is in front of you. Is it informing, persuading, selling, or harvesting attention? MedlinePlus warns against dramatic writing and claims that sound too good to be true. The same warning applies to political and cultural claims. Outrage is a business model. A reader can decline to be the product.
 
 ## 7. Delay the share
 
-If you are angry, wait. Anger is not evidence. If you still want to share after you have opened the source, share the source, not only the hottest sentence about it.
+If you are angry, wait. Anger is not evidence. If you still want to share after you have opened the source, share the source, not only the hottest sentence about it. What a woman shares becomes part of the air her friends, children, and neighbors breathe.
 
 ## A pocket card
 
@@ -64,4 +64,4 @@ If you are angry, wait. Anger is not evidence. If you still want to share after 
 - What would a fair summary say?
 - Am I about to share a feeling or a checked claim?
 
-These checks will not make the culture quieter. They can keep a woman’s judgment from being rented by the hour.
+These checks will not make the culture quieter. They can keep a woman’s judgment from being rented by the hour. Independent thinking is a daily practice, and it begins with the humility to look before speaking.

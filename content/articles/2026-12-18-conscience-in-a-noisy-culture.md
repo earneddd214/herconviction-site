@@ -17,15 +17,15 @@ sources:
 
 A noisy culture does not usually ask a woman to think. It asks her to choose a side quickly, repeat the approved sentence, and treat hesitation as weakness. Faith and values, if they are more than decoration, begin somewhere quieter: with the question of what she actually believes, why she believes it, and how she will treat people who believe otherwise.
 
-Her Conviction’s editorial promise is simple. We don’t tell women what to think. We give them the information to think for themselves. That promise applies as much to conscience as to a health headline.
+For many women that quieter place is also a place of prayer, Scripture, worship, and the long work of forming a conscience. Her Conviction’s editorial promise is simple. We don’t tell women what to think. We give them the information to think for themselves. That promise applies as much to conscience as to a health headline.
 
 ## Conviction is not the same as volume
 
 Moral clarity is often confused with certainty performed in public. A person can be loud and still unexamined. She can also be quiet and still unwilling to look at evidence that unsettles her.
 
-A useful test is whether a conviction can survive contact with a serious objection. If a belief can be held only by refusing to hear the other account, it is closer to a reflex than to a judgment. Listening, in this sense, is not surrender. It is how a person finds out whether her reasons still hold.
+A useful test is whether a conviction can survive contact with a serious objection. If a belief can be held only by refusing to hear the other account, it is closer to a reflex than to a judgment. Listening, in this sense, is a way of finding out whether her reasons still hold. It is not a duty to abandon what she has prayerfully weighed.
 
-The reverse error is also common. Some women are urged to stay “open-minded” until they no longer have a view at all. Openness that cannot land anywhere is not humility. It is drift. The vision behind this publication is women who listen without surrendering their judgment, and who stay open-minded without abandoning their values.
+The reverse error is also common. Some women are urged to stay “open-minded” until they no longer have a view at all. Openness that cannot land anywhere is drift wearing the clothes of humility. The vision behind this publication is women who listen without surrendering their judgment, and who stay open-minded without abandoning their values.
 
 ## Grace is a discipline, not a mood
 
@@ -43,13 +43,8 @@ When a moral argument arrives heated, a reader can slow it down with a few quest
 - Can I state the strongest form of the opposing view?
 - What would I still do if the crowd moved on tomorrow?
 
-Those questions do not produce a uniform faith. They produce a conscience a woman can explain.
+Those questions do not produce a uniform faith. They produce a conscience a woman can explain — to her family, to her church, and to herself.
 
-## Takeaways
+Moral clarity requires reasons as well as intensity. Listening tests a conviction. Grace refuses contempt without requiring agreement. Historical examples are useful when they are sourced, and less useful when they are turned into mascots.
 
-- Moral clarity requires reasons, not only intensity.
-- Listening is a way to test a conviction, not a duty to abandon it.
-- Grace refuses contempt. It does not require agreement.
-- Historical examples are useful when they are sourced, not when they are turned into mascots.
-
-A woman living with conviction does not need the culture to become quieter first. She needs habits that keep her judgment intact while the noise continues.
+A woman living with conviction does not need the culture to become quieter first. She needs habits that keep her judgment intact while the noise continues, and a faith sturdy enough to tell the truth without hatred.

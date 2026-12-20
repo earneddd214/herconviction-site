@@ -19,7 +19,7 @@ This essay is labeled Opinion. It argues a view. It does not report a new study,
 
 A feed is not a library. A library waits. A feed moves. That difference is now one of the central cultural facts of a woman’s day. She can be informed, provoked, flattered, and exhausted before breakfast, often by people she will never meet, about events she has not verified.
 
-Her Conviction’s goal is to replace noise, outrage, and prescriptive talking points with clear information, practical guidance, historical perspective, and respectful inquiry. Culture and media are where that goal is either practiced or abandoned.
+Her Conviction’s goal is to replace noise, outrage, and prescriptive talking points with clear information, practical guidance, historical perspective, and respectful inquiry. Culture and media are where that goal is either practiced or abandoned. Attention is a moral resource. A household, a church, and a republic all feel the difference when attention is treated as cheap.
 
 ## Outrage is efficient
 
@@ -27,7 +27,7 @@ Outrage travels because it is easy to recognize and easy to share. It tells a re
 
 The cost is judgment itself. A person who lives in a permanent state of reaction begins to confuse intensity with knowledge. She may know the day’s villain and still be unable to state the underlying claim in a fair sentence.
 
-MedlinePlus, writing about health information on social media, makes a narrower version of the same point: a post may come from someone you know, and that does not guarantee it is good information. If you are not sure a claim is trustworthy, MedlinePlus advises, do not share it. That is a cultural habit as much as a health habit.
+MedlinePlus, writing about health information on social media, makes a narrower version of the same point: a post may come from someone you know, and that does not guarantee it is good information. If you are not sure a claim is trustworthy, MedlinePlus advises, do not share it. That is a cultural habit as much as a health habit. It is also a form of neighbor-love: do not pass along a wound you have not checked.
 
 ## Reporting and commentary are different crafts
 
@@ -46,12 +46,8 @@ Independent thought in a media culture does not require a woman to leave the con
 - Refuse to let a commentary stand in for a primary source.
 - Refuse the idea that speed is a form of seriousness.
 
-She can still read widely, argue vigorously, and change her mind. Those are cultural goods. They survive only if attention is treated as a moral resource, not as a crop to be harvested.
+She can still read widely, argue vigorously, and change her mind. Those are cultural goods. They survive only if attention is treated as a moral resource. Faith, family, and civic duty all ask for a mind that can sit still long enough to tell the truth.
 
-## Takeaways
+A feed rewards speed and heat; judgment needs time and sources. Familiarity is not verification. Reporting and commentary should be labeled and read differently. Historical reporters such as Bly and Wells modeled observation before verdict. Opinion, including this essay, should show its reasoning and stay open to correction.
 
-- A feed rewards speed and heat; judgment needs time and sources.
-- Familiarity is not verification.
-- Reporting and commentary should be labeled and read differently.
-- Historical reporters such as Bly and Wells modeled observation before verdict.
-- Opinion, including this essay, should show its reasoning and stay open to correction.
+A woman who keeps those habits can remain in the conversation without handing her conscience to the loudest hour of the day.
