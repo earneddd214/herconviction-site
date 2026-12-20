@@ -4,7 +4,7 @@ nav: Editorial Policy
 summary: How Her Conviction informs readers, handles evidence, labels opinion, and corrects mistakes.
 ---
 
-This policy is a draft for review during the private preview. It describes the standards Her Conviction intends to follow.
+This policy describes the standards Her Conviction follows.
 
 ## Inform, not instruct
 
@@ -52,7 +52,3 @@ Health & Wellness and Family & Parenting coverage that touches medicine, mental 
 - Treat human life, motherhood, and family stewardship with dignity. Do not use health coverage as a platform for pressure or contempt.
 
 If a health or family article cannot meet these standards, it should not run as Reporting.
-
-## Preview status
-
-This site is a private preview. Search engines are asked not to index it. The public domain is not connected.

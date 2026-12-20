@@ -78,11 +78,19 @@ def depth_of(site_path: str) -> int:
     return site_path.strip("/").count("/") + 1
 
 
+def site_href(site_path: str) -> str:
+    prefix = PROJECT_PREFIX.rstrip("/")
+    raw = site_path.strip()
+    if raw in {"", "/"}:
+        return f"{prefix}/" if prefix else "/"
+    trailing = raw.endswith("/")
+    cleaned = raw.strip("/")
+    href = f"{prefix}/{cleaned}" if prefix else f"/{cleaned}"
+    return f"{href}/" if trailing else href
+
+
 def relativize(site_path: str, depth: int) -> str:
-    prefix = "../" * depth
-    if site_path == "":
-        return prefix if prefix else "./"
-    return prefix + site_path
+    return site_href(site_path)
 
 
 def strip_project_prefix(path: str) -> str:
@@ -217,8 +225,7 @@ def rewrite_root_links(fragment: str, depth: int) -> str:
         raw = match.group(2)
         path = strip_project_prefix(raw)
         if path.startswith("/") and not path.startswith("//"):
-            target = path.lstrip("/")
-            return f'{attr}="{relativize(target, depth)}"'
+            return f'{attr}="{html.escape(site_href(path), quote=True)}"'
         return match.group(0)
 
     return re.sub(r'\b(href|src)="([^"]*)"', replace_attr, fragment)
@@ -584,10 +591,7 @@ def page_html(
     absolute: bool = False,
 ) -> str:
     def href_for(path: str) -> str:
-        if absolute:
-            prefix = PROJECT_PREFIX.rstrip("/")
-            return prefix + "/" if path == "" else prefix + "/" + path
-        return relativize(path, depth)
+        return site_href(path)
 
     values = {
         "SUMMARY": html.escape(summary),
@@ -811,7 +815,6 @@ def home_main(
     return (
         '    <section class="masthead hero-showcase">\n'
         '      <div class="wrap">\n'
-        '        <p class="kicker">Private preview</p>\n'
         f'        <h1 class="visually-hidden">{html.escape(home["title"])}</h1>\n'
         '        <div class="logo-stage">\n'
         '          <div class="logo-frame">\n'
@@ -819,7 +822,7 @@ def home_main(
         '            <span class="logo-tick logo-tick-tr" aria-hidden="true"></span>\n'
         '            <span class="logo-tick logo-tick-bl" aria-hidden="true"></span>\n'
         '            <span class="logo-tick logo-tick-br" aria-hidden="true"></span>\n'
-        '            <img class="hero-logo" src="assets/images/her-conviction-logo.png" width="2172" height="724" alt="Her Conviction. Think independently. Live with conviction.">\n'
+        '            <img class="hero-logo" src="/assets/images/her-conviction-logo.png" width="2172" height="724" alt="Her Conviction. Think independently. Live with conviction.">\n'
         '            <span class="logo-shimmer" aria-hidden="true"></span>\n'
         "          </div>\n"
         "        </div>\n"
@@ -1121,19 +1124,21 @@ def self_check() -> None:
     if 'href="https://example.com/"' not in clean or "<h2>Title</h2>" not in clean:
         fail(f"sanitizer dropped safe markup: {clean}")
     rewritten = rewrite_root_links('<a href="/about/">About</a>', 1)
-    if 'href="../about/"' not in rewritten:
-        fail("root links were not rewritten")
+    if 'href="/about/"' not in rewritten:
+        fail("root links were not kept as root-relative paths")
     check_colors()
-    if (ROOT / "CNAME").exists():
-        fail("CNAME must not be present during the private preview")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    if "User-agent: *" not in robots or "Disallow: /" not in robots:
-        fail("robots.txt must disallow indexing")
+    if "User-agent: *" not in robots or "Allow: /" not in robots:
+        fail("robots.txt must allow indexing")
+    if "Sitemap: https://herconviction.com/sitemap.xml" not in robots:
+        fail("robots.txt must point at the public sitemap")
+    if "Disallow: /" in robots:
+        fail("robots.txt must not disallow the public site")
     validate_cms_config()
-    if not PUBLIC_URL.startswith("https://"):
-        fail("base_url must be an https address")
-    if PROJECT_PREFIX and not PUBLIC_URL.rstrip("/").endswith(PROJECT_PREFIX):
-        fail("base_url path and project prefix do not match")
+    if PUBLIC_URL != "https://herconviction.com/":
+        fail("base_url must be https://herconviction.com/")
+    if PROJECT_PREFIX:
+        fail("the public site must be served from the domain root")
 
 
 def write_page(path: str, text: str) -> Path:
@@ -1141,6 +1146,37 @@ def write_page(path: str, text: str) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding="utf-8")
     return dest
+
+
+def canonical_for(page_file: Path) -> str | None:
+    if page_file.name == "404.html":
+        return None
+    relative = page_file.relative_to(DIST).as_posix()
+    if relative == "index.html":
+        return PUBLIC_URL
+    if relative.endswith("/index.html"):
+        return PUBLIC_URL + relative[: -len("index.html")]
+    return None
+
+
+def write_sitemap(pages: list[Path]) -> None:
+    urls = []
+    for page_file in pages:
+        canonical = canonical_for(page_file)
+        if canonical:
+            urls.append(canonical)
+    if not urls:
+        fail("sitemap needs at least one public page")
+    body = "\n".join(
+        f"  <url>\n    <loc>{html.escape(url)}</loc>\n  </url>" for url in urls
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{body}\n"
+        "</urlset>\n"
+    )
+    (DIST / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
 def build() -> None:
@@ -1250,9 +1286,9 @@ def build() -> None:
         current=None,
         pillars=pillars,
         main=(
-            heading_block("Page not found", "That address is not a page on this site.", PROJECT_PREFIX + "/" if PROJECT_PREFIX else "/")
+            heading_block("Page not found", "That address is not a page on this site.", site_href(""))
             + '\n    <div class="wrap main-copy"><p><a href="'
-            + html.escape((PROJECT_PREFIX + "/") if PROJECT_PREFIX else "/", quote=True)
+            + html.escape(site_href(""), quote=True)
             + '">Go to the home page</a></p></div>'
         ),
         absolute=True,
@@ -1269,28 +1305,54 @@ def build() -> None:
         shutil.copytree(uploads, DIST / "uploads")
     shutil.copyfile(ROOT / "robots.txt", DIST / "robots.txt")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    (DIST / "CNAME").write_text("herconviction.com\n", encoding="utf-8")
+    write_sitemap(built)
 
-    if (DIST / "CNAME").exists() or (ROOT / "CNAME").exists():
-        fail("preview build must not publish a CNAME file")
     if (DIST / "cms-auth").exists():
         fail("dist contains the OAuth proxy, which must not be published")
 
-    robots = (DIST / "robots.txt").read_text(encoding="utf-8")
-    if "Disallow: /" not in robots:
-        fail("published robots.txt must disallow indexing")
+    cname = (DIST / "CNAME").read_text(encoding="utf-8")
+    if cname != "herconviction.com\n":
+        fail("published CNAME must be the single line herconviction.com")
 
-    for page_file in built:
+    robots = (DIST / "robots.txt").read_text(encoding="utf-8")
+    if "User-agent: *" not in robots or "Allow: /" not in robots:
+        fail("published robots.txt must allow indexing")
+    if "Sitemap: https://herconviction.com/sitemap.xml" not in robots:
+        fail("published robots.txt must list the public sitemap")
+    if "Disallow: /" in robots:
+        fail("published robots.txt must not disallow the public site")
+
+    sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    if "<urlset" not in sitemap or "https://herconviction.com/" not in sitemap:
+        fail("published sitemap.xml is missing public URLs")
+    if "/admin/" in sitemap:
+        fail("sitemap.xml must not list the editorial desk")
+
+    admin_page = DIST / "admin" / "index.html"
+    check_links(admin_page, admin_page.read_text(encoding="utf-8"))
+
+    for page_file in [*built, admin_page]:
         text = page_file.read_text(encoding="utf-8")
-        check_links(page_file, text)
-        if '<meta name="robots" content="noindex, nofollow">' not in text:
-            fail(f"{page_file.relative_to(DIST)} is missing noindex, nofollow")
+        if page_file != admin_page:
+            check_links(page_file, text)
+        lowered = text.lower()
+        if "noindex" in lowered or "nofollow" in lowered:
+            fail(f"{page_file.relative_to(DIST)} still blocks search indexing")
+        if "private preview" in lowered or "not yet public" in lowered:
+            fail(f"{page_file.relative_to(DIST)} still has a private-preview notice")
+        if "earneddd214.github.io" in lowered:
+            fail(f"{page_file.relative_to(DIST)} still uses the GitHub Pages preview URL")
+        if page_file == admin_page:
+            continue
         if "contact@herconviction.com" not in text:
             fail(f"{page_file.relative_to(DIST)} is missing the editorial contact email")
         if "Think independently. Live with conviction." not in text:
             fail(f"{page_file.relative_to(DIST)} is missing the tagline")
-        lowered = text.lower()
         if "cname" in lowered:
             fail(f"{page_file.relative_to(DIST)} mentions CNAME")
+        if 'href="/assets/site.css"' not in text or 'src="/assets/site.js"' not in text:
+            fail(f"{page_file.relative_to(DIST)} is missing root-relative assets")
 
     home_html = (DIST / "index.html").read_text(encoding="utf-8")
     for pillar in pillars:

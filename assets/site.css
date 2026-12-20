@@ -85,16 +85,6 @@ a:hover {
   border: 0;
 }
 
-.preview-bar {
-  margin: 0;
-  padding: 0.45rem 1rem;
-  background: var(--aubergine-deep);
-  color: var(--ivory);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
 .site-header {
   background: var(--aubergine);
   border-bottom: 1px solid var(--brass);

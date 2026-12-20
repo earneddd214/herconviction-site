@@ -12,8 +12,8 @@ backend:
 
 publish_mode: editorial_workflow
 
-site_url: https://earneddd214.github.io/herconviction-site
-display_url: https://earneddd214.github.io/herconviction-site
+site_url: https://herconviction.com
+display_url: https://herconviction.com
 
 media_folder: uploads
 public_folder: /uploads
