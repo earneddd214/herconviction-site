@@ -40,11 +40,12 @@ A push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.
 
 Collections:
 
-- **Articles** — `content/articles/`. Each article has a title, subtitle, date, pillar, content type (Reporting, Analysis, Opinion, or Sponsored), summary, optional cover, sources, and body.
+- **Articles** — `content/articles/`. Each piece has a title, subtitle, date, pillar, content type (Reporting, Analysis, Opinion, or Sponsored), format (Article, Tips, or Story), summary, optional cover, sources, and body.
+- **Quotes** — `content/quotes/`. Each quote has verified wording, attribution, a source, an optional pillar, and a homepage featured flag.
 - **Pillars** — the seven pillar pages in `content/pillars/`.
 - **Static Pages** — Home, About, Editorial Policy, and Privacy Policy.
 
-The three articles in this preview are sample layouts. They are marked `sample_preview: true` and are not news reports.
+The preview is populated with original articles, practical tips, historical stories, and attributed quotes across all seven pillars. Sample layout pieces are no longer published.
 
 GitHub login for `/admin/` needs an OAuth proxy, because GitHub Pages cannot hold the client secret. The worker source is in [`cms-auth/`](cms-auth/). After that worker is deployed, set `backend.base_url` in [`admin/config.yml`](admin/config.yml) to the worker origin and set `auth_endpoint` to `auth`. Do not put the client secret in this repository.
 

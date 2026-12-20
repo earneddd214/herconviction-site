@@ -50,6 +50,12 @@ PAGES = [
     {"file": "privacy.md", "path": "privacy/"},
 ]
 CONTENT_TYPES = {"Reporting", "Analysis", "Opinion", "Sponsored"}
+FORMATS = {"Article", "Tips", "Story"}
+FORMAT_HEADINGS = {
+    "Article": "Articles",
+    "Tips": "Practical tips",
+    "Story": "Stories & history",
+}
 PILLAR_SLUGS = {item["slug"] for item in PILLARS}
 
 ALLOWED_TAGS = {
@@ -371,6 +377,10 @@ def parse_article(path: Path) -> dict[str, object]:
     content_type = require_text(data, "content_type", path.name)
     if content_type not in CONTENT_TYPES:
         fail(f"{path.name} content_type must be Reporting, Analysis, Opinion, or Sponsored")
+    piece_format = data.get("format", "Article")
+    if not isinstance(piece_format, str) or piece_format.strip() not in FORMATS:
+        fail(f"{path.name} format must be Article, Tips, or Story")
+    piece_format = piece_format.strip()
     cover = cover_path(data.get("cover"), path.name)
     if cover:
         ensure_cover_file(cover, path.name)
@@ -389,6 +399,7 @@ def parse_article(path: Path) -> dict[str, object]:
         "date": coerce_date(data.get("date"), path.name),
         "pillar": pillar,
         "content_type": content_type,
+        "format": piece_format,
         "draft": coerce_bool(data.get("draft"), path.name, "draft"),
         "sample_preview": coerce_bool(data.get("sample_preview"), path.name, "sample_preview"),
         "cover": cover,
@@ -422,6 +433,49 @@ def read_articles() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     return published, drafts
 
 
+def parse_quote(path: Path) -> dict[str, object]:
+    data, body = split_front_matter(path)
+    slug = path.stem
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        fail(f"{path.name} must use a lowercase hyphenated file name")
+    pillar = data.get("pillar")
+    pillar_slug = ""
+    if pillar is not None:
+        if not isinstance(pillar, str) or not pillar.strip():
+            fail(f"{path.name} pillar must be text or empty")
+        pillar_slug = pillar.strip()
+        if pillar_slug not in PILLAR_SLUGS:
+            fail(f"{path.name} pillar must be one of the seven pillars")
+    if body:
+        fail(f"{path.name} quote files should keep the quotation in front matter")
+    return {
+        "quote": require_text(data, "quote", path.name),
+        "attribution": require_text(data, "attribution", path.name),
+        "source": require_text(data, "source", path.name),
+        "pillar": pillar_slug,
+        "featured": coerce_bool(data.get("featured"), path.name, "featured"),
+        "draft": coerce_bool(data.get("draft"), path.name, "draft"),
+        "slug": slug,
+        "file": path.name,
+    }
+
+
+def read_quotes() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    folder = CONTENT / "quotes"
+    published: list[dict[str, object]] = []
+    drafts: list[dict[str, object]] = []
+    if not folder.is_dir():
+        return published, drafts
+    for path in sorted(folder.glob("*.md")):
+        quote = parse_quote(path)
+        if quote["draft"]:
+            drafts.append(quote)
+        else:
+            published.append(quote)
+    published.sort(key=lambda quote: (not quote["featured"], str(quote["attribution"]).lower(), str(quote["slug"])))
+    return published, drafts
+
+
 def pillar_title(pillars: list[dict[str, str]], slug: str) -> str:
     for pillar in pillars:
         if pillar["slug"] == slug:
@@ -435,6 +489,7 @@ def badges(article: dict[str, object], pillars: list[dict[str, str]], depth: int
     href = html.escape(relativize(f"{pillar}/", depth), quote=True)
     label = html.escape(pillar_title(pillars, pillar))
     kind = html.escape(str(article["content_type"]))
+    piece_format = html.escape(str(article["format"]))
     sample = (
         ' <span class="sample-flag">Sample preview</span>'
         if article["sample_preview"]
@@ -442,7 +497,28 @@ def badges(article: dict[str, object], pillars: list[dict[str, str]], depth: int
     )
     return (
         f'<a class="badge" href="{href}">{label}</a> '
+        f'<span class="format-label">{piece_format}</span> '
         f'<span class="type-label">{kind}</span>{sample}'
+    )
+
+
+def quote_card(quote: dict[str, object], pillars: list[dict[str, str]], depth: int) -> str:
+    text = html.escape(str(quote["quote"]))
+    attribution = html.escape(str(quote["attribution"]))
+    source = html.escape(str(quote["source"]))
+    pillar_html = ""
+    if quote["pillar"]:
+        href = html.escape(relativize(f"{quote['pillar']}/", depth), quote=True)
+        pillar_html = (
+            f' <a class="quote-pillar" href="{href}">'
+            f"{html.escape(pillar_title(pillars, str(quote['pillar'])))}</a>"
+        )
+    return (
+        '        <figure class="quote-card">\n'
+        f"          <blockquote><p>{text}</p></blockquote>\n"
+        f'          <figcaption><cite>{attribution}</cite>'
+        f'<span class="quote-source">{source}</span>{pillar_html}</figcaption>\n'
+        "        </figure>"
     )
 
 
@@ -555,19 +631,78 @@ def heading_block(title: str, summary: str, home_href: str) -> str:
     )
 
 
+def pieces_of(articles: list[dict[str, object]], piece_format: str) -> list[dict[str, object]]:
+    return [item for item in articles if item["format"] == piece_format]
+
+
+def flavor_section(
+    heading_id: str,
+    kicker: str,
+    heading: str,
+    intro: str,
+    items: list[dict[str, object]],
+    pillars: list[dict[str, str]],
+    depth: int,
+) -> str:
+    if not items:
+        listing = '        <p class="empty-note">Pieces in this form will appear here.</p>'
+    else:
+        listing = (
+            '        <ul class="article-list">\n'
+            + "\n".join(article_card(item, pillars, depth, "h3") for item in items)
+            + "\n        </ul>"
+        )
+    return (
+        f'    <section class="section flavor-section" aria-labelledby="{heading_id}">\n'
+        '      <div class="wrap">\n'
+        f'        <p class="kicker">{html.escape(kicker)}</p>\n'
+        f'        <h2 id="{heading_id}">{html.escape(heading)}</h2>\n'
+        f'        <p class="section-intro">{html.escape(intro)}</p>\n'
+        f"{listing}\n"
+        "      </div>\n"
+        "    </section>"
+    )
+
+
+def quotes_section(
+    quotes: list[dict[str, object]],
+    pillars: list[dict[str, str]],
+    depth: int,
+    heading_id: str,
+    heading: str,
+) -> str:
+    if not quotes:
+        return ""
+    cards = "\n".join(quote_card(item, pillars, depth) for item in quotes)
+    return (
+        f'    <section class="section quotes-band" aria-labelledby="{heading_id}">\n'
+        '      <div class="wrap">\n'
+        '        <p class="kicker">Strong quotes</p>\n'
+        f'        <h2 id="{heading_id}">{html.escape(heading)}</h2>\n'
+        '        <div class="quote-grid">\n'
+        f"{cards}\n"
+        "        </div>\n"
+        "      </div>\n"
+        "    </section>"
+    )
+
+
 def home_main(
     home: dict[str, str],
     body_html: str,
     articles: list[dict[str, object]],
+    quotes: list[dict[str, object]],
     pillars: list[dict[str, str]],
 ) -> str:
     featured = ""
-    if articles:
-        article = articles[0]
+    featured_pool = pieces_of(articles, "Article") or articles
+    if featured_pool:
+        article = featured_pool[0]
         href = html.escape(relativize(str(article["href"]).lstrip("/"), 0), quote=True)
         published = article["date"]
         if not isinstance(published, date):
             fail("featured article is missing a date")
+        latest = [item for item in articles if item["slug"] != article["slug"]][:3]
         featured = (
             '    <section class="wrap featured" aria-labelledby="featured-heading">\n'
             '      <div class="featured-copy">\n'
@@ -577,30 +712,63 @@ def home_main(
             f'        <h2 id="featured-heading"><a href="{href}">{html.escape(str(article["title"]))}</a></h2>\n'
             f'        <p class="dek">{html.escape(str(article["subtitle"] or article["summary"]))}</p>\n'
             f'        <p>{html.escape(str(article["summary"]))}</p>\n'
-            f'        <a class="button" href="{href}">Read the sample preview</a>\n'
+            f'        <a class="button" href="{href}">Read the article</a>\n'
             "      </div>\n"
             "      <aside>\n"
-            "        <h2>Latest preview articles</h2>\n"
+            "        <h2>Latest from the pillars</h2>\n"
             '        <ul class="article-list">\n'
-            + "\n".join(article_card(item, pillars, 0, "h3") for item in articles[1:3])
+            + "\n".join(article_card(item, pillars, 0, "h3") for item in latest)
             + "\n        </ul>\n"
             "      </aside>\n"
             "    </section>"
         )
+    featured_quotes = [item for item in quotes if item["featured"]][:4] or quotes[:4]
+    flavors = (
+        flavor_section(
+            "articles-heading",
+            "Articles",
+            "Reporting and analysis",
+            "Source-led pieces that separate what is known, what is disputed, and what remains open.",
+            pieces_of(articles, "Article")[:6],
+            pillars,
+            0,
+        )
+        + "\n"
+        + flavor_section(
+            "tips-heading",
+            "Practical tips",
+            "Guides you can use",
+            "Checklists and questions for health visits, family conversations, school choices, work, civic life, and media.",
+            pieces_of(articles, "Tips")[:6],
+            pillars,
+            0,
+        )
+        + "\n"
+        + flavor_section(
+            "stories-heading",
+            "Stories & history",
+            "Women who kept their judgment",
+            "Verified historical profiles of women who examined evidence, held to conscience, and acted.",
+            pieces_of(articles, "Story")[:7],
+            pillars,
+            0,
+        )
+    )
     pillar_blocks = []
     for pillar in pillars:
-        related = [item for item in articles if item["pillar"] == pillar["slug"]][:2]
+        related = [item for item in articles if item["pillar"] == pillar["slug"]][:3]
         href = html.escape(relativize(f"{pillar['slug']}/", 0), quote=True)
         if related:
             items = []
             for item in related:
                 item_href = html.escape(relativize(str(item["href"]).lstrip("/"), 0), quote=True)
                 items.append(
-                    f'            <li><a href="{item_href}">{html.escape(str(item["title"]))}</a></li>'
+                    f'            <li><span class="format-label">{html.escape(str(item["format"]))}</span> '
+                    f'<a href="{item_href}">{html.escape(str(item["title"]))}</a></li>'
                 )
             listing = '<ul class="pillar-articles">\n' + "\n".join(items) + "\n          </ul>"
         else:
-            listing = '<p class="empty-note">Preview articles for this pillar will appear here.</p>'
+            listing = '<p class="empty-note">Pieces for this pillar will appear here.</p>'
         pillar_blocks.append(
             '        <article class="pillar-block">\n'
             f'          <h2><a href="{href}">{html.escape(pillar["title"])}</a></h2>\n'
@@ -661,6 +829,8 @@ def home_main(
         f"{statement}"
         f"{intro}"
         f"{featured}\n"
+        f"{quotes_section(featured_quotes, pillars, 0, 'quotes-heading', 'Words that still ask something of us')}\n"
+        f"{flavors}\n"
         '    <section class="promise-band">\n'
         '      <div class="wrap">\n'
         "        <blockquote>We don't tell women what to think. We give them the information to think for themselves.</blockquote>\n"
@@ -670,6 +840,7 @@ def home_main(
         '    <section class="section" id="pillars">\n'
         '      <div class="wrap">\n'
         "        <h2>Seven pillars</h2>\n"
+        '        <p class="section-intro">Faith, family, health, education, career, civic life, and culture — each with articles, practical tips, and historical stories.</p>\n'
         '        <div class="pillar-grid">\n'
         + "\n".join(pillar_blocks)
         + "\n        </div>\n"
@@ -682,23 +853,39 @@ def pillar_main(
     pillar: dict[str, str],
     body_html: str,
     articles: list[dict[str, object]],
+    quotes: list[dict[str, object]],
     all_pillars: list[dict[str, str]],
 ) -> str:
     related = [item for item in articles if item["pillar"] == pillar["slug"]]
-    if related:
-        listing = (
-            '      <ul class="article-list">\n'
-            + "\n".join(article_card(item, all_pillars, 1, "h2") for item in related)
-            + "\n      </ul>"
+    pillar_quotes = [item for item in quotes if item["pillar"] == pillar["slug"]][:1]
+    quote_html = ""
+    if pillar_quotes:
+        quote_html = (
+            '      <div class="pillar-quote">\n'
+            + quote_card(pillar_quotes[0], all_pillars, 1)
+            + "\n      </div>\n"
         )
-    else:
-        listing = '      <p class="empty-note">No preview articles are filed under this pillar yet.</p>'
+    sections = []
+    for piece_format in ("Article", "Tips", "Story"):
+        group = [item for item in related if item["format"] == piece_format]
+        heading = FORMAT_HEADINGS[piece_format]
+        if group:
+            listing = (
+                '      <ul class="article-list">\n'
+                + "\n".join(article_card(item, all_pillars, 1, "h3") for item in group)
+                + "\n      </ul>"
+            )
+        else:
+            listing = f'      <p class="empty-note">No {heading.lower()} are filed under this pillar yet.</p>'
+        sections.append(f"      <h2>{html.escape(heading)}</h2>\n{listing}")
+    if not related:
+        sections = ['      <p class="empty-note">No pieces are filed under this pillar yet.</p>']
     return (
         heading_block(pillar["title"], pillar["summary"], relativize("", 1))
         + '\n    <div class="wrap main-copy">\n'
         + f'      <div class="prose">{body_html}</div>\n'
-        + "      <h2>Articles</h2>\n"
-        + listing
+        + quote_html
+        + "\n".join(sections)
         + "\n    </div>"
     )
 
@@ -742,7 +929,7 @@ def article_main(
         source_html = (
             '        <section class="sources" aria-labelledby="sources-heading">\n'
             '          <h2 id="sources-heading">Sources</h2>\n'
-            "          <p>No sources are listed for this preview layout.</p>\n"
+            "          <p>No sources are listed for this piece.</p>\n"
             "        </section>\n"
         )
     related = [
@@ -757,7 +944,7 @@ def article_main(
             + "\n        </ul>\n"
         )
     else:
-        related_html = '        <p class="empty-note">No other preview articles are filed under this pillar yet.</p>\n'
+        related_html = '        <p class="empty-note">No other pieces are filed under this pillar yet.</p>\n'
     return (
         '    <section class="article-header">\n'
         '      <div class="wrap">\n'
@@ -780,7 +967,7 @@ def article_main(
         f"{source_html}"
         "      </article>\n"
         '      <aside class="related" aria-labelledby="related-heading">\n'
-        '        <h2 id="related-heading">Related pillar articles</h2>\n'
+        '        <h2 id="related-heading">More from this pillar</h2>\n'
         f"{related_html}"
         "      </aside>\n"
         "    </div>"
@@ -876,8 +1063,8 @@ def validate_cms_config() -> None:
         item.get("name") if isinstance(item, dict) else None
         for item in collections
     ] if isinstance(collections, list) else []
-    if names != ["articles", "pillars", "pages"]:
-        fail("editor collections must be Articles, Pillars, then Static Pages")
+    if names != ["articles", "quotes", "pillars", "pages"]:
+        fail("editor collections must be Articles, Quotes, Pillars, then Static Pages")
     allowed_buttons = {
         "bold",
         "italic",
@@ -973,6 +1160,7 @@ def build() -> None:
         pillars.append({**spec, **meta, "body": body, "path": f"{spec['slug']}/"})
 
     articles, drafts = read_articles()
+    quotes, quote_drafts = read_quotes()
     built: list[Path] = []
 
     home = next(page for page in loaded_pages if page["path"] == "")
@@ -987,7 +1175,7 @@ def build() -> None:
                 depth=0,
                 current=None,
                 pillars=pillars,
-                main=home_main(home, home_body, articles, pillars),
+                main=home_main(home, home_body, articles, quotes, pillars),
             ),
         )
     )
@@ -1031,7 +1219,7 @@ def build() -> None:
                     depth=depth,
                     current=pillar["path"],
                     pillars=pillars,
-                    main=pillar_main(pillar, body, articles, pillars),
+                    main=pillar_main(pillar, body, articles, quotes, pillars),
                 ),
             )
         )
@@ -1121,21 +1309,46 @@ def build() -> None:
     ):
         if line not in home_html:
             fail(f"home page is missing the statement section text: {line}")
-    if len(articles) != 3:
-        fail("preview build expects the three sample articles")
+    if len(articles) < 18:
+        fail("the site needs at least 18 published pieces across the seven pillars")
+    for pillar in pillars:
+        related = [item for item in articles if item["pillar"] == pillar["slug"]]
+        if len(related) < 2:
+            fail(f"{pillar['title']} needs at least two published pieces")
+        formats = {str(item["format"]) for item in related}
+        if "Story" not in formats:
+            fail(f"{pillar['title']} needs a Stories & history piece")
+        pillar_html = (DIST / pillar["slug"] / "index.html").read_text(encoding="utf-8")
+        for heading in ("Articles", "Practical tips", "Stories &amp; history"):
+            if heading not in pillar_html:
+                fail(f"{pillar['title']} page is missing the {heading} section")
+    for needed in FORMATS:
+        if not any(item["format"] == needed for item in articles):
+            fail(f"the site is missing {needed} pieces")
+        if needed not in home_html and FORMAT_HEADINGS[needed] not in home_html:
+            fail(f"home page is missing {needed} coverage")
+    if "Strong quotes" not in home_html:
+        fail("home page is missing the strong quotes section")
+    if not quotes:
+        fail("the site needs published quotes")
     for article in articles:
-        if not article["sample_preview"]:
-            fail(f"{article['source']} must be marked as a sample preview")
+        if article["sample_preview"]:
+            fail(f"{article['source']} is still marked as a sample preview")
         page_text = (DIST / "articles" / str(article["slug"]) / "index.html").read_text(encoding="utf-8")
-        if "Sample preview" not in page_text:
-            fail(f"{article['source']} page is missing the sample preview label")
         if str(article["content_type"]) not in page_text:
             fail(f"{article['source']} page is missing its content type")
+        if str(article["format"]) not in page_text:
+            fail(f"{article['source']} page is missing its format label")
         if "Sources" not in page_text:
             fail(f"{article['source']} page is missing the sources section")
+        if not article["sources"]:
+            fail(f"{article['source']} needs real sources")
     for draft in drafts:
         if (DIST / "articles" / str(draft["slug"]) / "index.html").exists():
             fail(f"draft {draft['source']} was published")
+    for draft in quote_drafts:
+        if draft["quote"] in home_html:
+            fail(f"draft quote {draft['file']} was published")
 
     print(f"Built {len(built)} pages into {DIST}")
     print(f"Base URL: {PUBLIC_URL}")

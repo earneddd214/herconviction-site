@@ -20,9 +20,15 @@ People and institutions named in coverage should be described accurately. When a
 
 A correction is for a factual error. A difference of interpretation can be addressed in a follow-up or in labeled Opinion.
 
-## Opinion and sponsored labeling
+## Forms and labels
 
-Every article carries one content-type label:
+Pieces appear in three forms:
+
+- **Article** — Reporting or Analysis with takeaways and a Sources list.
+- **Practical tips** — A structured guide or checklist a reader can use.
+- **Story** — A verified historical profile. Stories do not invent dialogue or private thoughts.
+
+Every piece also carries one content-type label:
 
 - **Reporting** presents verified facts and attributed information.
 - **Analysis** interprets facts and explains context, with the evidence still visible.
@@ -30,6 +36,8 @@ Every article carries one content-type label:
 - **Sponsored** is paid or partner material. It is labeled before the reader reaches the body, and it is not presented as independent reporting.
 
 Opinion and Sponsored pieces still may not invent quotes, fabricate events, or hide a material conflict.
+
+Strong quotes on the homepage and pillar pages must be real, accurately attributed, and tied to a document, speech, or archive.
 
 ## Health and family clinical evidence
 
@@ -43,6 +51,6 @@ Health & Wellness and Family & Parenting coverage that touches medicine, mental 
 
 If a health or family article cannot meet these standards, it should not run as Reporting.
 
-## Sample preview pieces
+## Preview status
 
-The articles currently on this preview site are layout samples. They are marked as sample previews and do not report real-world events.
+This site is a private preview. Search engines are asked not to index it. The public domain is not connected.

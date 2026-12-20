@@ -634,7 +634,8 @@ a:hover {
 }
 
 .badge,
-.type-label {
+.type-label,
+.format-label {
   display: inline-block;
   padding: 0.15rem 0.5rem;
   border: 1px solid var(--brass);
@@ -647,6 +648,11 @@ a:hover {
 .type-label {
   border-color: var(--mauve);
   color: var(--ivory-soft);
+}
+
+.format-label {
+  border-color: var(--brass);
+  color: var(--brass);
 }
 
 .sample-flag {
@@ -698,9 +704,88 @@ a:hover {
 .section h2,
 .prose h2,
 .related h2,
-.sources h2 {
+.sources h2,
+.main-copy h2 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 700;
+}
+
+.section-intro {
+  max-width: 42rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.quotes-band {
+  padding-top: 0.4rem;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+}
+
+.quote-card,
+.pillar-quote .quote-card {
+  margin: 0;
+  padding: 1.35rem 1.3rem 1.2rem;
+  background: var(--aubergine-deep);
+  border: 1px solid var(--brass);
+  box-shadow: inset 0 0 0 6px var(--aubergine-deep), inset 0 0 0 7px rgba(180, 154, 102, 0.55);
+}
+
+.quote-card blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote-card blockquote p {
+  margin: 0;
+  color: var(--brass);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.quote-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.95rem;
+}
+
+.quote-card cite {
+  color: var(--ivory);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.quote-source,
+.quote-pillar {
+  color: var(--ivory-soft);
+  font-size: 0.88rem;
+}
+
+.quote-pillar {
+  width: fit-content;
+  margin-top: 0.25rem;
+}
+
+.pillar-quote {
+  margin: 1.5rem 0 0.4rem;
+}
+
+.flavor-section .article-list {
+  margin-top: 1.2rem;
+}
+
+.main-copy h2 {
+  margin: 1.8rem 0 0.4rem;
+  font-size: 1.55rem;
 }
 
 .pillar-grid,
@@ -724,7 +809,7 @@ a:hover {
 
 .article-list,
 .related-list {
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 }
 
 .pillar-articles {
@@ -818,8 +903,23 @@ a:hover {
   padding: 1.8rem 0 3rem;
 }
 
+.article-layout > *,
+.article-layout .prose,
+.sources,
+.related {
+  min-width: 0;
+}
+
 .article-layout .prose {
   max-width: var(--measure);
+}
+
+.prose,
+.sources,
+.related,
+.article-header h1,
+.article-header .dek {
+  overflow-wrap: anywhere;
 }
 
 .article-cover {
@@ -918,8 +1018,9 @@ a:hover {
   .article-list,
   .related-list,
   .article-layout,
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .footer-grid,
+  .quote-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
